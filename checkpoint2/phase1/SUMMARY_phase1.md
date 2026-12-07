@@ -12,11 +12,11 @@
 | DT | no_ttl | none | 0.5668 ± 0.0144 | 0.7882 | 0.5552 | 0.8302 | 0.2634 | 0.6 |
 | DT | no_ttl | balanced | 0.5307 ± 0.0091 | 0.7525 | 0.5345 | 0.7864 | 0.2558 | 0.6 |
 | RF | all_features | none | 0.5530 ± 0.0093 | 0.8160 | 0.5333 | 0.8260 | 0.2730 | 2.1 |
-| RF | all_features | balanced | 0.5682 ± 0.0139 | 0.7831 | 0.5549 | 0.7946 | 0.2265 | 2.7 |
+| RF | all_features | balanced | 0.5682 ± 0.0139 | 0.7831 | 0.5549 | 0.7946 | 0.2265 | 2.8 |
 | RF | no_ttl | none | 0.5430 ± 0.0117 | 0.8147 | 0.5264 | 0.8262 | 0.2832 | 2.3 |
-| RF | no_ttl | balanced | 0.5602 ± 0.0156 | 0.7817 | 0.5486 | 0.7946 | 0.2344 | 3.3 |
+| RF | no_ttl | balanced | 0.5602 ± 0.0156 | 0.7817 | 0.5486 | 0.7946 | 0.2344 | 3.5 |
 
-Lần fit lâu nhất mất 4.4 s (giới hạn 600 s), nên không cần giảm mẫu. Train Macro-F1 chỉ đạt 0.7864–0.8302 dù cây mọc hết cỡ. Một nguyên nhân là 30,528 dòng train có vector đặc trưng trùng nhau nhưng khác nhãn, nên mô hình không thể khớp hoàn toàn.
+Lần fit lâu nhất mất 3.8 s (giới hạn 600 s), nên không cần giảm mẫu. Train Macro-F1 chỉ đạt 0.7864–0.8302 dù cây mọc hết cỡ. Một nguyên nhân là 30,528 dòng train có vector đặc trưng trùng nhau nhưng khác nhãn, nên mô hình không thể khớp hoàn toàn.
 
 ## 2. Mức giảm Macro-F1 khi bỏ TTL (all_features − no_ttl)
 

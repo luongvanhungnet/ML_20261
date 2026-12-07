@@ -356,7 +356,7 @@ def main():
                 per_class.to_csv(OUT / f"cv_per_class_{slug}.csv", index=False)
                 rows.append(row)
                 oofs[slug] = oof
-                print(f"{slug:<28} CV macro-F1 {row['cv_macro_f1_mean']:.4f} ± {row['cv_macro_f1_std']:.4f} | "
+                print(f"{slug:<28} CV macro-F1 {row['cv_macro_f1_mean']:.4f} +/- {row['cv_macro_f1_std']:.4f} | "
                       f"train {row['train_macro_f1_mean']:.4f} | gap {row['overfit_gap']:.4f}", flush=True)
                 if row["fit_time_s_max"] > FIT_LIMIT_S:
                     print(f"WARNING: a fit took {row['fit_time_s_max']:.0f}s > {FIT_LIMIT_S}s - reduce CV_N")
