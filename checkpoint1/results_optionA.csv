@@ -1,0 +1,12 @@
+model,role,macro_f1,accuracy,balanced_accuracy,cv_macro_f1_mean,cv_macro_f1_std,cv_macro_f1,fit_time_s,predict_time_s,ari,silhouette,notes
+Logistic Regression,main,0.7397,0.9261,0.8593,0.7386,0.0038,0.7386 ± 0.0038,11.3870,0.0101,,,
+KNN (k=5),main,0.8518,0.9803,0.8404,0.8398,0.0086,0.8398 ± 0.0086,0.0652,3.2489,,,
+Decision Tree,main,0.8855,0.9869,0.8980,0.8708,0.0193,0.8708 ± 0.0193,0.8608,0.0060,,,
+Random Forest,main,0.9033,0.9893,0.8905,0.8748,0.0120,0.8748 ± 0.0120,1.6462,0.0728,,,
+Gaussian NB,main,0.5345,0.7363,0.6940,0.5459,0.0327,0.5459 ± 0.0327,0.0885,0.0859,,,
+Linear SVM,main,0.7942,0.9550,0.8049,0.7654,0.0171,0.7654 ± 0.0171,73.6555,0.0105,,,ConvergenceWarning on final fit
+"MLP (128,64)",main,0.8381,0.9806,0.8304,0.8283,0.0090,0.8283 ± 0.0090,23.7378,0.0225,,,
+K-means (k=11),clustering,,,,,,,0.6674,0.0119,0.2679,0.3819,unsupervised; ARI vs. true labels and silhouette (10k-row sample) on validation
+Decision Tree (max_depth=2),shortcut check,0.1802,0.4820,0.2534,0.1797,0.0009,0.1797 ± 0.0009,0.2360,0.0056,,,
+Random Forest (top-1 permutation feature),shortcut check,0.4050,0.5035,0.3986,0.3981,0.0030,0.3981 ± 0.0030,0.5856,0.0897,,,features: Fwd IAT Min
+Random Forest (top-2 permutation features),shortcut check,0.7149,0.8387,0.7177,0.7263,0.0118,0.7263 ± 0.0118,0.5546,0.0789,,,"features: Fwd IAT Min, Init_Win_bytes_backward"

@@ -1,0 +1,126 @@
+{
+  "files": [
+    "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+    "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+    "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+    "Monday-WorkingHours.pcap_ISCX.csv",
+    "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+    "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+    "Tuesday-WorkingHours.pcap_ISCX.csv",
+    "Wednesday-workingHours.pcap_ISCX.csv"
+  ],
+  "rows_raw": 2830743,
+  "label_counts_raw": {
+    "BENIGN": 2273097,
+    "DoS Hulk": 231073,
+    "PortScan": 158930,
+    "DDoS": 128027,
+    "DoS GoldenEye": 10293,
+    "FTP-Patator": 7938,
+    "SSH-Patator": 5897,
+    "DoS slowloris": 5796,
+    "DoS Slowhttptest": 5499,
+    "Bot": 1966,
+    "Web Attack ï¿½ Brute Force": 1507,
+    "Web Attack ï¿½ XSS": 652,
+    "Infiltration": 36,
+    "Web Attack ï¿½ Sql Injection": 21,
+    "Heartbleed": 11
+  },
+  "label_counts_before_map": {
+    "BENIGN": 2273097,
+    "DoS Hulk": 231073,
+    "PortScan": 158930,
+    "DDoS": 128027,
+    "DoS GoldenEye": 10293,
+    "FTP-Patator": 7938,
+    "SSH-Patator": 5897,
+    "DoS slowloris": 5796,
+    "DoS Slowhttptest": 5499,
+    "Bot": 1966,
+    "Web Attack Brute Force": 1507,
+    "Web Attack XSS": 652,
+    "Infiltration": 36,
+    "Web Attack Sql Injection": 21,
+    "Heartbleed": 11
+  },
+  "encoding_fix_applied": [
+    "Web Attack ï¿½ Brute Force",
+    "Web Attack ï¿½ Sql Injection",
+    "Web Attack ï¿½ XSS"
+  ],
+  "rows_dropped_heartbleed": 11,
+  "id_columns_dropped": [],
+  "id_columns_absent": [
+    "Flow ID",
+    "Source IP",
+    "Destination IP",
+    "Source Port",
+    "Timestamp"
+  ],
+  "shortcut_columns_dropped": [
+    "Destination Port"
+  ],
+  "rows_dropped_nan_inf": 2867,
+  "constant_columns_dropped": [
+    "Bwd PSH Flags",
+    "Bwd URG Flags",
+    "Fwd Avg Bytes/Bulk",
+    "Fwd Avg Packets/Bulk",
+    "Fwd Avg Bulk Rate",
+    "Bwd Avg Bytes/Bulk",
+    "Bwd Avg Packets/Bulk",
+    "Bwd Avg Bulk Rate"
+  ],
+  "duplicate_columns_dropped": [
+    "SYN Flag Count",
+    "CWE Flag Count",
+    "Fwd Header Length.1",
+    "Subflow Fwd Packets",
+    "Subflow Bwd Packets"
+  ],
+  "rows_dropped_duplicates": 594712,
+  "conflict_rows_by_class": {
+    "Benign": 270,
+    "DoS_Hulk": 134,
+    "PortScan": 106,
+    "Bot": 25,
+    "DDoS": 3,
+    "DoS_Slow": 2
+  },
+  "rows_dropped_conflicts": 540,
+  "rows_after_cleaning": 2232613,
+  "class_counts_after_cleaning": {
+    "Benign": 1896402,
+    "DoS_Hulk": 172712,
+    "DDoS": 128011,
+    "DoS_Slow": 10611,
+    "DoS_GoldenEye": 10286,
+    "BruteForce": 9150,
+    "PortScan": 1850,
+    "Web_BruteForce": 1470,
+    "Bot": 1412,
+    "Web_XSS": 652,
+    "Web_Other": 57
+  },
+  "rows_sampled": 95488,
+  "class_counts_sample": {
+    "Benign": 20000,
+    "DDoS": 20000,
+    "DoS_Hulk": 20000,
+    "DoS_Slow": 10611,
+    "DoS_GoldenEye": 10286,
+    "BruteForce": 9150,
+    "PortScan": 1850,
+    "Web_BruteForce": 1470,
+    "Bot": 1412,
+    "Web_XSS": 652,
+    "Web_Other": 57
+  },
+  "n_features": 64,
+  "split_sizes": {
+    "train": 57292,
+    "val": 19098,
+    "test": 19098
+  }
+}

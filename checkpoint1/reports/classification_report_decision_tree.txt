@@ -1,0 +1,19 @@
+Decision Tree - validation set (19,098 rows)
+
+                precision    recall  f1-score   support
+
+        Benign     0.9922    0.9852    0.9887      4000
+           Bot     0.9713    0.9610    0.9661       282
+    BruteForce     0.9956    0.9989    0.9973      1830
+          DDoS     0.9988    0.9998    0.9993      4000
+ DoS_GoldenEye     0.9985    0.9981    0.9983      2057
+      DoS_Hulk     0.9950    0.9980    0.9965      4000
+      DoS_Slow     0.9962    0.9953    0.9958      2123
+      PortScan     0.9630    0.9838    0.9733       370
+Web_BruteForce     0.7624    0.7313    0.7465       294
+     Web_Other     0.5294    0.7500    0.6207        12
+       Web_XSS     0.4397    0.4769    0.4576       130
+
+      accuracy                         0.9869     19098
+     macro avg     0.8766    0.8980    0.8855     19098
+  weighted avg     0.9872    0.9869    0.9870     19098
