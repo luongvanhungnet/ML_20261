@@ -1,0 +1,191 @@
+{
+  "files": {
+    "train_file": "UNSW_NB15_testing-set.csv",
+    "train_rows": 175341,
+    "test_file": "UNSW_NB15_training-set.csv",
+    "test_rows": 82332,
+    "file_names_swapped": true,
+    "matches_official_sizes": true
+  },
+  "n_features": 42,
+  "features": [
+    "dur",
+    "proto",
+    "service",
+    "state",
+    "spkts",
+    "dpkts",
+    "sbytes",
+    "dbytes",
+    "rate",
+    "sttl",
+    "dttl",
+    "sload",
+    "dload",
+    "sloss",
+    "dloss",
+    "sinpkt",
+    "dinpkt",
+    "sjit",
+    "djit",
+    "swin",
+    "stcpb",
+    "dtcpb",
+    "dwin",
+    "tcprtt",
+    "synack",
+    "ackdat",
+    "smean",
+    "dmean",
+    "trans_depth",
+    "response_body_len",
+    "ct_srv_src",
+    "ct_state_ttl",
+    "ct_dst_ltm",
+    "ct_src_dport_ltm",
+    "ct_dst_sport_ltm",
+    "ct_dst_src_ltm",
+    "is_ftp_login",
+    "ct_ftp_cmd",
+    "ct_flw_http_mthd",
+    "ct_src_ltm",
+    "ct_srv_dst",
+    "is_sm_ips_ports"
+  ],
+  "ttl_columns": [
+    "sttl",
+    "dttl",
+    "ct_state_ttl"
+  ],
+  "class_distribution": {
+    "Normal": {
+      "train_count": 56000,
+      "test_count": 37000,
+      "train_pct": 31.94,
+      "test_pct": 44.94
+    },
+    "Generic": {
+      "train_count": 40000,
+      "test_count": 18871,
+      "train_pct": 22.81,
+      "test_pct": 22.92
+    },
+    "Exploits": {
+      "train_count": 33393,
+      "test_count": 11132,
+      "train_pct": 19.04,
+      "test_pct": 13.52
+    },
+    "Fuzzers": {
+      "train_count": 18184,
+      "test_count": 6062,
+      "train_pct": 10.37,
+      "test_pct": 7.36
+    },
+    "DoS": {
+      "train_count": 12264,
+      "test_count": 4089,
+      "train_pct": 6.99,
+      "test_pct": 4.97
+    },
+    "Reconnaissance": {
+      "train_count": 10491,
+      "test_count": 3496,
+      "train_pct": 5.98,
+      "test_pct": 4.25
+    },
+    "Analysis": {
+      "train_count": 2000,
+      "test_count": 677,
+      "train_pct": 1.14,
+      "test_pct": 0.82
+    },
+    "Backdoor": {
+      "train_count": 1746,
+      "test_count": 583,
+      "train_pct": 1.0,
+      "test_pct": 0.71
+    },
+    "Shellcode": {
+      "train_count": 1133,
+      "test_count": 378,
+      "train_pct": 0.65,
+      "test_pct": 0.46
+    },
+    "Worms": {
+      "train_count": 130,
+      "test_count": 44,
+      "train_pct": 0.07,
+      "test_pct": 0.05
+    }
+  },
+  "train": {
+    "rows": 175341,
+    "duplicate_rows": 67601,
+    "duplicate_rows_pct": 38.55,
+    "unique_rows": 107740,
+    "conflicting_feature_vectors": 1772,
+    "rows_with_conflicting_labels": 30528,
+    "rows_with_conflicting_labels_by_class": {
+      "Exploits": 13299,
+      "DoS": 9746,
+      "Fuzzers": 2078,
+      "Reconnaissance": 1889,
+      "Analysis": 1441,
+      "Backdoor": 1340,
+      "Normal": 396,
+      "Generic": 319,
+      "Worms": 13,
+      "Shellcode": 7
+    }
+  },
+  "test": {
+    "rows": 82332,
+    "duplicate_rows": 26387,
+    "duplicate_rows_pct": 32.05,
+    "unique_rows": 55945,
+    "conflicting_feature_vectors": 575,
+    "rows_with_conflicting_labels": 8809,
+    "rows_with_conflicting_labels_by_class": {
+      "Exploits": 3190,
+      "DoS": 2830,
+      "Fuzzers": 1257,
+      "Analysis": 619,
+      "Backdoor": 526,
+      "Reconnaissance": 346,
+      "Generic": 31,
+      "Normal": 8,
+      "Worms": 1,
+      "Shellcode": 1
+    }
+  },
+  "test_vs_train": {
+    "test_rows_identical_to_a_train_row": 4247,
+    "test_rows_identical_to_a_train_row_pct": 5.16,
+    "unique_records_in_both": 940,
+    "test_rows_with_features_seen_in_train": 8541,
+    "test_rows_with_features_seen_in_train_but_label_differs": 4294
+  },
+  "run": {
+    "seed": 42,
+    "shortcut_rows": 20000,
+    "cv_rows": 60000,
+    "cv_folds": 5,
+    "cv_class_counts": {
+      "Normal": 19163,
+      "Generic": 13688,
+      "Exploits": 11427,
+      "Fuzzers": 6222,
+      "DoS": 4197,
+      "Reconnaissance": 3590,
+      "Analysis": 684,
+      "Backdoor": 597,
+      "Shellcode": 388,
+      "Worms": 44
+    },
+    "cv_duplicate_rows": 18124,
+    "cv_duplicate_rows_pct": 30.21,
+    "best_rf_config": "RF_all_features_balanced",
+    "total_runtime_s": 90.8
+  }
+}

@@ -1,0 +1,121 @@
+Train = UNSW_NB15_testing-set.csv (175,341 rows) | Test = UNSW_NB15_training-set.csv (82,332 rows) | names swapped: True
+
+[1] Data checks
+{
+ "train": {
+  "rows": 175341,
+  "duplicate_rows": 67601,
+  "duplicate_rows_pct": 38.55,
+  "unique_rows": 107740,
+  "conflicting_feature_vectors": 1772,
+  "rows_with_conflicting_labels": 30528,
+  "rows_with_conflicting_labels_by_class": {
+   "Exploits": 13299,
+   "DoS": 9746,
+   "Fuzzers": 2078,
+   "Reconnaissance": 1889,
+   "Analysis": 1441,
+   "Backdoor": 1340,
+   "Normal": 396,
+   "Generic": 319,
+   "Worms": 13,
+   "Shellcode": 7
+  }
+ },
+ "test": {
+  "rows": 82332,
+  "duplicate_rows": 26387,
+  "duplicate_rows_pct": 32.05,
+  "unique_rows": 55945,
+  "conflicting_feature_vectors": 575,
+  "rows_with_conflicting_labels": 8809,
+  "rows_with_conflicting_labels_by_class": {
+   "Exploits": 3190,
+   "DoS": 2830,
+   "Fuzzers": 1257,
+   "Analysis": 619,
+   "Backdoor": 526,
+   "Reconnaissance": 346,
+   "Generic": 31,
+   "Normal": 8,
+   "Worms": 1,
+   "Shellcode": 1
+  }
+ },
+ "test_vs_train": {
+  "test_rows_identical_to_a_train_row": 4247,
+  "test_rows_identical_to_a_train_row_pct": 5.16,
+  "unique_records_in_both": 940,
+  "test_rows_with_features_seen_in_train": 8541,
+  "test_rows_with_features_seen_in_train_but_label_differs": 4294
+ }
+}
+
+[2] Shortcut check: depth-3 tree on each single feature, 3-fold, 20,000-row sample
+ rank      feature           kind  is_ttl  macro_f1_mean  macro_f1_std  accuracy_mean  balanced_accuracy_mean
+  1.0        smean single_feature   False       0.251417      0.002657        0.60845                0.266216
+  2.0       sbytes single_feature   False       0.232469      0.000993        0.60225                0.255078
+  3.0        dload single_feature   False       0.207884      0.002916        0.53185                0.242291
+  4.0   ct_srv_dst single_feature   False       0.204876      0.000877        0.58200                0.231760
+  5.0   ct_srv_src single_feature   False       0.200015      0.000827        0.56730                0.224252
+  6.0 ct_state_ttl single_feature    True       0.196159      0.000596        0.57605                0.232825
+  7.0         dttl single_feature    True       0.194632      0.000742        0.56750                0.231047
+  8.0        sload single_feature   False       0.194216      0.006718        0.54505                0.226997
+  9.0      service single_feature   False       0.191091      0.000266        0.53570                0.215647
+ 10.0         rate single_feature   False       0.190641      0.003709        0.54520                0.225804
+ rank                   feature      kind  is_ttl  macro_f1_mean  macro_f1_std  accuracy_mean  balanced_accuracy_mean
+  NaN    ALL features (depth=3) reference   False       0.240388      0.005046        0.64315                0.270779
+  NaN no_ttl features (depth=3) reference   False       0.229127      0.003638        0.63655                0.253512
+  NaN     Dummy (most_frequent) reference   False       0.048416      0.000011        0.31940                0.100000
+
+[3] 5-fold stratified CV on a 60,000-row stratified train sample
+  DT all_features none     fold 1: macro-F1 0.5607 | fit    0.6s | predict  0.01s
+  DT all_features none     fold 2: macro-F1 0.5746 | fit    0.6s | predict  0.02s
+  DT all_features none     fold 3: macro-F1 0.5748 | fit    0.6s | predict  0.01s
+  DT all_features none     fold 4: macro-F1 0.5535 | fit    0.5s | predict  0.02s
+  DT all_features none     fold 5: macro-F1 0.5696 | fit    0.6s | predict  0.02s
+DT_all_features_none         CV macro-F1 0.5666 ± 0.0093 | train 0.8302 | gap 0.2636
+  DT all_features balanced fold 1: macro-F1 0.5314 | fit    0.6s | predict  0.02s
+  DT all_features balanced fold 2: macro-F1 0.5504 | fit    0.6s | predict  0.02s
+  DT all_features balanced fold 3: macro-F1 0.5487 | fit    0.6s | predict  0.02s
+  DT all_features balanced fold 4: macro-F1 0.5361 | fit    0.6s | predict  0.02s
+  DT all_features balanced fold 5: macro-F1 0.5406 | fit    0.6s | predict  0.01s
+DT_all_features_balanced     CV macro-F1 0.5414 ± 0.0081 | train 0.7864 | gap 0.2450
+  DT no_ttl       none     fold 1: macro-F1 0.5553 | fit    0.6s | predict  0.01s
+  DT no_ttl       none     fold 2: macro-F1 0.5560 | fit    0.6s | predict  0.01s
+  DT no_ttl       none     fold 3: macro-F1 0.5897 | fit    0.6s | predict  0.01s
+  DT no_ttl       none     fold 4: macro-F1 0.5610 | fit    0.6s | predict  0.02s
+  DT no_ttl       none     fold 5: macro-F1 0.5719 | fit    0.6s | predict  0.01s
+DT_no_ttl_none               CV macro-F1 0.5668 ± 0.0144 | train 0.8302 | gap 0.2634
+  DT no_ttl       balanced fold 1: macro-F1 0.5305 | fit    0.6s | predict  0.02s
+  DT no_ttl       balanced fold 2: macro-F1 0.5175 | fit    0.6s | predict  0.01s
+  DT no_ttl       balanced fold 3: macro-F1 0.5432 | fit    0.6s | predict  0.01s
+  DT no_ttl       balanced fold 4: macro-F1 0.5311 | fit    0.6s | predict  0.01s
+  DT no_ttl       balanced fold 5: macro-F1 0.5311 | fit    0.6s | predict  0.01s
+DT_no_ttl_balanced           CV macro-F1 0.5307 ± 0.0091 | train 0.7864 | gap 0.2558
+  RF all_features none     fold 1: macro-F1 0.5410 | fit    2.1s | predict  0.11s
+  RF all_features none     fold 2: macro-F1 0.5487 | fit    2.2s | predict  0.13s
+  RF all_features none     fold 3: macro-F1 0.5605 | fit    2.1s | predict  0.10s
+  RF all_features none     fold 4: macro-F1 0.5512 | fit    2.0s | predict  0.10s
+  RF all_features none     fold 5: macro-F1 0.5640 | fit    2.0s | predict  0.09s
+RF_all_features_none         CV macro-F1 0.5530 ± 0.0093 | train 0.8260 | gap 0.2730
+  RF all_features balanced fold 1: macro-F1 0.5648 | fit    2.8s | predict  0.10s
+  RF all_features balanced fold 2: macro-F1 0.5579 | fit    2.7s | predict  0.10s
+  RF all_features balanced fold 3: macro-F1 0.5923 | fit    2.7s | predict  0.10s
+  RF all_features balanced fold 4: macro-F1 0.5659 | fit    2.7s | predict  0.11s
+  RF all_features balanced fold 5: macro-F1 0.5599 | fit    2.7s | predict  0.12s
+RF_all_features_balanced     CV macro-F1 0.5682 ± 0.0139 | train 0.7946 | gap 0.2265
+  RF no_ttl       none     fold 1: macro-F1 0.5348 | fit    2.5s | predict  0.11s
+  RF no_ttl       none     fold 2: macro-F1 0.5489 | fit    2.3s | predict  0.12s
+  RF no_ttl       none     fold 3: macro-F1 0.5597 | fit    2.3s | predict  0.09s
+  RF no_ttl       none     fold 4: macro-F1 0.5304 | fit    2.2s | predict  0.10s
+  RF no_ttl       none     fold 5: macro-F1 0.5411 | fit    2.4s | predict  0.12s
+RF_no_ttl_none               CV macro-F1 0.5430 ± 0.0117 | train 0.8262 | gap 0.2832
+  RF no_ttl       balanced fold 1: macro-F1 0.5462 | fit    3.0s | predict  0.10s
+  RF no_ttl       balanced fold 2: macro-F1 0.5579 | fit    3.0s | predict  0.10s
+  RF no_ttl       balanced fold 3: macro-F1 0.5840 | fit    3.0s | predict  0.09s
+  RF no_ttl       balanced fold 4: macro-F1 0.5660 | fit    3.0s | predict  0.13s
+  RF no_ttl       balanced fold 5: macro-F1 0.5469 | fit    4.4s | predict  0.18s
+RF_no_ttl_balanced           CV macro-F1 0.5602 ± 0.0156 | train 0.7946 | gap 0.2344
+Saved D:\GIT\ML_20261\checkpoint2\phase1\SUMMARY_phase1.md
+Total runtime: 90.8 s
