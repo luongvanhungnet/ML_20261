@@ -194,7 +194,7 @@ def save_confusion(y, oof, labels, title, slug):
     cm = confusion_matrix(y, oof, labels=labels)
     cm_pct = cm / cm.sum(axis=1, keepdims=True) * 100
     pd.DataFrame(cm_pct, index=labels, columns=labels).rename_axis("true \\ predicted").to_csv(
-        OUT / f"confusion_oof_{slug}_rownorm_pct.csv", float_format="%.2f")
+        OUT / f"confusion_oof_{slug}_rownorm_pct.csv", float_format="%.4f")
     pd.DataFrame(cm, index=labels, columns=labels).rename_axis("true \\ predicted").to_csv(
         OUT / f"confusion_oof_{slug}_counts.csv")
     annot = np.array([[f"{cm_pct[i, j]:.1f}%" if cm[i, j] else "" for j in range(len(labels))]
