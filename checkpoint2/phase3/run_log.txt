@@ -1,0 +1,17 @@
+OOF rows 175,341; macro-F1 with w=1: 0.6326 (phase 2: 0.6326); ambiguous rows 42.7%; fast-fitness max deviation 0.0e+00
+
+[1-2] 186 optimisation runs (budget 2000 evaluations each)
+  done in 502s
+  cross-fit coord_ascent   0.6371 +/- 0.0000 (w=1: 0.6323)
+  cross-fit random_search  0.6354 +/- 0.0017 (w=1: 0.6323)
+  cross-fit de             0.6386 +/- 0.0010 (w=1: 0.6323)
+  cross-fit cma_es         0.6387 +/- 0.0009 (w=1: 0.6323)
+
+[3] Official test set (probabilities from the cache), used once
+  TEST w1             macro-F1 0.5019 [0.4880, 0.5138]
+  TEST coord_ascent   macro-F1 0.5077 [0.4909, 0.5217]
+  TEST random_search  macro-F1 0.4943 [0.4782, 0.5089]
+  TEST de             macro-F1 0.5019 [0.4855, 0.5157]
+  TEST cma_es         macro-F1 0.5013 [0.4849, 0.5149]
+Saved D:\GIT\ML_20261\checkpoint2\phase3\SUMMARY_phase3.md
+Total runtime: 505.6 s
