@@ -1,0 +1,61 @@
+Train = UNSW_NB15_testing-set.csv (175,341 rows), 39 no_ttl features
+CV sample 60,000 rows, 38,712 distinct no_ttl vectors (43.22% of rows share their vector with another row)
+
+[2] HGB random search (24 configs, group 5-fold, no_ttl)
+  cfg01 {'alpha': 0.5, 'learning_rate': 0.1, 'max_leaf_nodes': 31, 'min_samples_leaf': 20, 'l2_regularization': 0.0} -> group CV macro-F1 0.6198 +/- 0.0091 | iters 44 | fit 2.0s
+  cfg02 {'min_samples_leaf': 10, 'max_leaf_nodes': 31, 'learning_rate': 0.05, 'l2_regularization': 0.1, 'alpha': 0.5} -> group CV macro-F1 0.6183 +/- 0.0125 | iters 81 | fit 2.5s
+  cfg03 {'min_samples_leaf': 50, 'max_leaf_nodes': 15, 'learning_rate': 0.05, 'l2_regularization': 0.0, 'alpha': 0.5} -> group CV macro-F1 0.6267 +/- 0.0062 | iters 112 | fit 2.4s
+  cfg04 {'min_samples_leaf': 50, 'max_leaf_nodes': 31, 'learning_rate': 0.05, 'l2_regularization': 0.1, 'alpha': 0.0} -> group CV macro-F1 0.5845 +/- 0.0174 | iters 125 | fit 3.7s
+  cfg05 {'min_samples_leaf': 50, 'max_leaf_nodes': 31, 'learning_rate': 0.05, 'l2_regularization': 0.1, 'alpha': 0.25} -> group CV macro-F1 0.6128 +/- 0.0171 | iters 98 | fit 2.9s
+  cfg06 {'min_samples_leaf': 20, 'max_leaf_nodes': 31, 'learning_rate': 0.1, 'l2_regularization': 0.0, 'alpha': 0.75} -> group CV macro-F1 0.6098 +/- 0.0075 | iters 37 | fit 1.2s
+  cfg07 {'min_samples_leaf': 20, 'max_leaf_nodes': 15, 'learning_rate': 0.1, 'l2_regularization': 0.1, 'alpha': 0.0} -> group CV macro-F1 0.5931 +/- 0.0180 | iters 100 | fit 2.1s
+  cfg08 {'min_samples_leaf': 100, 'max_leaf_nodes': 127, 'learning_rate': 0.05, 'l2_regularization': 0.1, 'alpha': 0.0} -> group CV macro-F1 0.5930 +/- 0.0217 | iters 85 | fit 4.8s
+  cfg09 {'min_samples_leaf': 20, 'max_leaf_nodes': 15, 'learning_rate': 0.05, 'l2_regularization': 0.0, 'alpha': 0.25} -> group CV macro-F1 0.6149 +/- 0.0121 | iters 150 | fit 3.1s
+  cfg10 {'min_samples_leaf': 10, 'max_leaf_nodes': 31, 'learning_rate': 0.05, 'l2_regularization': 0.0, 'alpha': 0.5} -> group CV macro-F1 0.6136 +/- 0.0143 | iters 84 | fit 2.7s
+  cfg11 {'min_samples_leaf': 50, 'max_leaf_nodes': 31, 'learning_rate': 0.05, 'l2_regularization': 1.0, 'alpha': 0.5} -> group CV macro-F1 0.6265 +/- 0.0103 | iters 92 | fit 2.8s
+  cfg12 {'min_samples_leaf': 50, 'max_leaf_nodes': 15, 'learning_rate': 0.2, 'l2_regularization': 1.0, 'alpha': 1.0} -> group CV macro-F1 0.5684 +/- 0.0053 | iters 26 | fit 0.7s
+  cfg13 {'min_samples_leaf': 10, 'max_leaf_nodes': 15, 'learning_rate': 0.1, 'l2_regularization': 0.0, 'alpha': 0.75} -> group CV macro-F1 0.6059 +/- 0.0146 | iters 52 | fit 1.2s
+  cfg14 {'min_samples_leaf': 100, 'max_leaf_nodes': 31, 'learning_rate': 0.2, 'l2_regularization': 0.0, 'alpha': 0.0} -> group CV macro-F1 0.5224 +/- 0.0375 | iters 18 | fit 0.6s
+  cfg15 {'min_samples_leaf': 20, 'max_leaf_nodes': 31, 'learning_rate': 0.05, 'l2_regularization': 1.0, 'alpha': 0.0} -> group CV macro-F1 0.5830 +/- 0.0168 | iters 118 | fit 3.6s
+  cfg16 {'min_samples_leaf': 50, 'max_leaf_nodes': 127, 'learning_rate': 0.2, 'l2_regularization': 1.0, 'alpha': 0.5} -> group CV macro-F1 0.6091 +/- 0.0103 | iters 23 | fit 1.6s
+  cfg17 {'min_samples_leaf': 10, 'max_leaf_nodes': 63, 'learning_rate': 0.2, 'l2_regularization': 0.0, 'alpha': 0.5} -> group CV macro-F1 0.5718 +/- 0.0181 | iters 12 | fit 0.7s
+  cfg18 {'min_samples_leaf': 50, 'max_leaf_nodes': 31, 'learning_rate': 0.2, 'l2_regularization': 0.1, 'alpha': 0.0} -> group CV macro-F1 0.5736 +/- 0.0177 | iters 40 | fit 1.2s
+  cfg19 {'min_samples_leaf': 100, 'max_leaf_nodes': 15, 'learning_rate': 0.05, 'l2_regularization': 0.1, 'alpha': 1.0} -> group CV macro-F1 0.5534 +/- 0.0109 | iters 77 | fit 1.7s
+  cfg20 {'min_samples_leaf': 100, 'max_leaf_nodes': 15, 'learning_rate': 0.1, 'l2_regularization': 1.0, 'alpha': 0.25} -> group CV macro-F1 0.6234 +/- 0.0184 | iters 94 | fit 2.0s
+  cfg21 {'min_samples_leaf': 20, 'max_leaf_nodes': 31, 'learning_rate': 0.1, 'l2_regularization': 0.1, 'alpha': 0.25} -> group CV macro-F1 0.6163 +/- 0.0151 | iters 53 | fit 1.6s
+  cfg22 {'min_samples_leaf': 50, 'max_leaf_nodes': 127, 'learning_rate': 0.05, 'l2_regularization': 0.0, 'alpha': 0.75} -> group CV macro-F1 0.6025 +/- 0.0080 | iters 55 | fit 4.2s
+  cfg23 {'min_samples_leaf': 100, 'max_leaf_nodes': 127, 'learning_rate': 0.1, 'l2_regularization': 0.1, 'alpha': 0.5} -> group CV macro-F1 0.6163 +/- 0.0058 | iters 40 | fit 2.3s
+  cfg24 {'min_samples_leaf': 20, 'max_leaf_nodes': 15, 'learning_rate': 0.2, 'l2_regularization': 0.0, 'alpha': 0.0} -> group CV macro-F1 0.4824 +/- 0.0052 | iters 11 | fit 0.3s
+Best: {'alpha': 0.5, 'learning_rate': 0.05, 'max_leaf_nodes': 15, 'min_samples_leaf': 50, 'l2_regularization': 0.0}
+
+[3] Comparison: stratified vs group 5-fold
+  stratified DT_none                no_ttl       macro-F1 0.5668 +/- 0.0144 | train 0.8302
+  stratified RF_balanced_subsample  no_ttl       macro-F1 0.5602 +/- 0.0156 | train 0.7946
+  stratified HGB_screen             no_ttl       macro-F1 0.6179 +/- 0.0180 | train 0.7364
+  stratified HGB_tuned              no_ttl       macro-F1 0.6259 +/- 0.0204 | train 0.7132
+  stratified HGB_tuned              all_features macro-F1 0.6353 +/- 0.0133 | train 0.7156
+  group      DT_none                no_ttl       macro-F1 0.5556 +/- 0.0177 | train 0.8244
+  group      RF_balanced_subsample  no_ttl       macro-F1 0.5928 +/- 0.0111 | train 0.7836
+  group      HGB_screen             no_ttl       macro-F1 0.6198 +/- 0.0091 | train 0.7310
+  group      HGB_tuned              no_ttl       macro-F1 0.6267 +/- 0.0062 | train 0.7016
+  group      HGB_tuned              all_features macro-F1 0.6296 +/- 0.0126 | train 0.7041
+
+[4] Out-of-fold probabilities of the tuned HGB on the full train set (group 5-fold)
+  fold 1: fit 8.1s
+  fold 2: fit 9.2s
+  fold 3: fit 10.2s
+  fold 4: fit 9.7s
+  fold 5: fit 9.3s
+  OOF macro-F1 raw 0.6326; cross-fitted raw 0.6323 -> adjusted 0.6371 (gain +0.0048); use weights: True
+
+[5] Final models on the full train set; official test set opened now (once)
+  fitted HGB_tuned_all_features in 10.0s
+  fitted RF_balanced_subsample_no_ttl in 12.9s
+  fitted DT_none_no_ttl in 2.4s
+  TEST HGB_tuned_no_ttl             macro-F1 0.5019 [0.4880, 0.5138] | acc 0.7117
+  TEST HGB_tuned_no_ttl+weights     macro-F1 0.5077 [0.4909, 0.5217] | acc 0.7334
+  TEST HGB_tuned_all_features       macro-F1 0.5137 [0.5004, 0.5251] | acc 0.7091
+  TEST RF_balanced_subsample_no_ttl macro-F1 0.4943 [0.4776, 0.5089] | acc 0.7487
+  TEST DT_none_no_ttl               macro-F1 0.4553 [0.4418, 0.4677] | acc 0.7229
+Saved D:\GIT\ML_20261\checkpoint2\phase2\SUMMARY_phase2.md
+Total runtime: 640.5 s
