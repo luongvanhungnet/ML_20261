@@ -1,0 +1,15 @@
+# Kết quả do compare_nsga2_topk.ipynb sinh ra (chạy lại notebook sẽ tạo lại)
+results.csv
+results_topk.csv
+results_nsga2.csv
+compare_same_k.csv
+nsga2_convergence.csv
+nsga2_convergence.png
+f1_vs_n_features.png
+report.md
+run_config.json
+compare_nsga2_topk_executed.ipynb
+
+# Python cache
+__pycache__/
+*.pyc
