@@ -1,0 +1,59 @@
+{
+  "classes": [
+    "Analysis",
+    "Backdoor",
+    "DoS",
+    "Exploits",
+    "Fuzzers",
+    "Generic",
+    "Normal",
+    "Reconnaissance",
+    "Shellcode",
+    "Worms"
+  ],
+  "weights": [
+    1.1892,
+    1.1892,
+    1.0,
+    1.0,
+    0.7071,
+    1.1892,
+    1.0,
+    0.4204,
+    0.25,
+    0.2973
+  ],
+  "oof_macro_f1_raw": 0.6326152864196567,
+  "oof_macro_f1_adjusted_in_sample": 0.6398034736544403,
+  "crossfit_per_fold": [
+    {
+      "fold": 1,
+      "raw": 0.640880162990962,
+      "adjusted": 0.64455076024722
+    },
+    {
+      "fold": 2,
+      "raw": 0.6199685099918727,
+      "adjusted": 0.6245494865282604
+    },
+    {
+      "fold": 3,
+      "raw": 0.6392136278176246,
+      "adjusted": 0.6479750447102127
+    },
+    {
+      "fold": 4,
+      "raw": 0.621313027754623,
+      "adjusted": 0.6263448246767414
+    },
+    {
+      "fold": 5,
+      "raw": 0.6403180053396088,
+      "adjusted": 0.6423144529323326
+    }
+  ],
+  "crossfit_raw_mean": 0.6323386667789382,
+  "crossfit_adjusted_mean": 0.6371469138189534,
+  "crossfit_gain": 0.004808247040015146,
+  "use_weights": true
+}

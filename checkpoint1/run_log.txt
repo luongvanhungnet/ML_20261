@@ -1,0 +1,71 @@
+read Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv               225,745 rows
+read Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv           286,467 rows
+read Friday-WorkingHours-Morning.pcap_ISCX.csv                      191,033 rows
+read Monday-WorkingHours.pcap_ISCX.csv                              529,918 rows
+read Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv    288,602 rows
+read Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv         170,366 rows
+read Tuesday-WorkingHours.pcap_ISCX.csv                             445,909 rows
+read Wednesday-workingHours.pcap_ISCX.csv                           692,703 rows
+
+Total rows: 2,830,743 | columns: 79
+
+Label value_counts BEFORE mapping (en-dash encoding repaired):
+Label
+BENIGN                      2273097
+DoS Hulk                     231073
+PortScan                     158930
+DDoS                         128027
+DoS GoldenEye                 10293
+FTP-Patator                    7938
+SSH-Patator                    5897
+DoS slowloris                  5796
+DoS Slowhttptest               5499
+Bot                            1966
+Web Attack Brute Force         1507
+Web Attack XSS                  652
+Infiltration                     36
+Web Attack Sql Injection         21
+Heartbleed                       11
+
+Dropped Heartbleed rows: 11
+Dropped identifier columns: none present; shortcut: ['Destination Port']
+Rows dropped (NaN/Inf): 2,867
+Constant columns dropped (8): ['Bwd PSH Flags', 'Bwd URG Flags', 'Fwd Avg Bytes/Bulk', 'Fwd Avg Packets/Bulk', 'Fwd Avg Bulk Rate', 'Bwd Avg Bytes/Bulk', 'Bwd Avg Packets/Bulk', 'Bwd Avg Bulk Rate']
+Exact duplicate columns dropped (5): ['SYN Flag Count', 'CWE Flag Count', 'Fwd Header Length.1', 'Subflow Fwd Packets', 'Subflow Bwd Packets']
+Rows dropped (duplicate features+label): 594,712
+Rows dropped (same features, different labels): 540 {'Benign': 270, 'DoS_Hulk': 134, 'PortScan': 106, 'Bot': 25, 'DDoS': 3, 'DoS_Slow': 2}
+Rows after cleaning: 2,232,613
+
+Subsample (max 20,000/class): 95,488 rows, 64 features
+Label
+Benign            20000
+DDoS              20000
+DoS_Hulk          20000
+DoS_Slow          10611
+DoS_GoldenEye     10286
+BruteForce         9150
+PortScan           1850
+Web_BruteForce     1470
+Bot                1412
+Web_XSS             652
+Web_Other            57
+Split sizes: {'train': 57292, 'val': 19098, 'test': 19098}
+Saved optionA_processed.parquet, splits_optionA.json, prep_log_optionA.json
+
+Train (57292, 64), validation (19098, 64), 11 classes
+
+Logistic Regression                           val macro-F1 0.7397 | CV 0.7386 ± 0.0038 | fit    11.4s | predict   0.01s 
+KNN (k=5)                                     val macro-F1 0.8518 | CV 0.8398 ± 0.0086 | fit     0.1s | predict   3.25s 
+Decision Tree                                 val macro-F1 0.8855 | CV 0.8708 ± 0.0193 | fit     0.9s | predict   0.01s 
+Random Forest                                 val macro-F1 0.9033 | CV 0.8748 ± 0.0120 | fit     1.6s | predict   0.07s 
+Gaussian NB                                   val macro-F1 0.5345 | CV 0.5459 ± 0.0327 | fit     0.1s | predict   0.09s 
+Linear SVM                                    val macro-F1 0.7942 | CV 0.7654 ± 0.0171 | fit    73.7s | predict   0.01s | ConvergenceWarning on final fit
+MLP (128,64)                                  val macro-F1 0.8381 | CV 0.8283 ± 0.0090 | fit    23.7s | predict   0.02s 
+K-means (k=11)                                ARI 0.2679 | silhouette 0.3819 | fit 0.7s
+Decision Tree (max_depth=2)                   val macro-F1 0.1802 | CV 0.1797 ± 0.0009 | fit     0.2s | predict   0.01s 
+Permutation importance computed in 27.4s
+Random Forest (top-1 permutation feature)     val macro-F1 0.4050 | CV 0.3981 ± 0.0030 | fit     0.6s | predict   0.09s | features: Fwd IAT Min
+Random Forest (top-2 permutation features)    val macro-F1 0.7149 | CV 0.7263 ± 0.0118 | fit     0.6s | predict   0.08s | features: Fwd IAT Min, Init_Win_bytes_backward
+
+Wrote results_optionA.csv, SUMMARY_optionA.md, figures/ and reports/
+exit=0

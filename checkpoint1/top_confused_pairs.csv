@@ -1,0 +1,11 @@
+model,true,predicted,count,pct_of_true
+Random Forest,Web_XSS,Web_BruteForce,76,58.46
+Random Forest,Web_BruteForce,Web_XSS,59,20.07
+Random Forest,Benign,DoS_Hulk,10,0.25
+Random Forest,Benign,Bot,8,0.20
+Random Forest,BruteForce,Benign,7,0.38
+Decision Tree,Web_BruteForce,Web_XSS,75,25.51
+Decision Tree,Web_XSS,Web_BruteForce,64,49.23
+Decision Tree,Benign,DoS_Hulk,14,0.35
+Decision Tree,Bot,Benign,11,3.90
+Decision Tree,Benign,Web_Other,8,0.20
