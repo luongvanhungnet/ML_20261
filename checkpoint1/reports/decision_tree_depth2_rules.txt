@@ -1,0 +1,10 @@
+|--- Fwd IAT Std <= 29350000.00
+|   |--- min_seg_size_forward <= 22.00
+|   |   |--- class: DDoS
+|   |--- min_seg_size_forward >  22.00
+|   |   |--- class: DoS_GoldenEye
+|--- Fwd IAT Std >  29350000.00
+|   |--- Bwd Header Length <= 134.00
+|   |   |--- class: DDoS
+|   |--- Bwd Header Length >  134.00
+|   |   |--- class: DoS_Hulk
