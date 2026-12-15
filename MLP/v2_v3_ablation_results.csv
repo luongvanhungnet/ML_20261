@@ -1,0 +1,5 @@
+Experiment,Epochs,Val_Macro_F1,Val_Acc,Test_Acc,Test_Macro_F1,Test_Weighted_F1,Train_Sec,Predict_Sec
+v1: Baseline sklearn MLPClassifier (mốc cũ),-,-,-,0.7586,0.4568,0.7665,-,-
+v2: PyTorch MLP + Quantile + CE,57,0.5558,0.8205,0.7618,0.4529,0.768,337.1,0.47
+v3a: PyTorch MLP + Soft Class-Weight CE,13,0.5612,0.7776,0.6842,0.4407,0.7263,77.9,0.5
+v3b: PyTorch MLP + Soft Weight FocalLoss,17,0.5682,0.7803,0.681,0.4411,0.7237,108.7,0.39
