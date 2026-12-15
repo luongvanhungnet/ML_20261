@@ -1,0 +1,73 @@
+{
+  "target": "attack_cat",
+  "features": [
+    "dur",
+    "proto",
+    "service",
+    "state",
+    "spkts",
+    "dpkts",
+    "sbytes",
+    "dbytes",
+    "rate",
+    "sttl",
+    "dttl",
+    "sload",
+    "dload",
+    "sloss",
+    "dloss",
+    "sinpkt",
+    "dinpkt",
+    "sjit",
+    "djit",
+    "swin",
+    "stcpb",
+    "dtcpb",
+    "dwin",
+    "tcprtt",
+    "synack",
+    "ackdat",
+    "smean",
+    "dmean",
+    "trans_depth",
+    "response_body_len",
+    "ct_srv_src",
+    "ct_state_ttl",
+    "ct_dst_ltm",
+    "ct_src_dport_ltm",
+    "ct_dst_sport_ltm",
+    "ct_dst_src_ltm",
+    "is_ftp_login",
+    "ct_ftp_cmd",
+    "ct_flw_http_mthd",
+    "ct_src_ltm",
+    "ct_srv_dst",
+    "is_sm_ips_ports"
+  ],
+  "split": {
+    "train_file": "UNSW_NB15_testing-set.csv",
+    "train_rows": 175341,
+    "test_file": "UNSW_NB15_training-set.csv",
+    "test_rows": 82332,
+    "file_names_swapped": true,
+    "matches_official_sizes": true
+  },
+  "model": "V1 and V2 LinearSVC",
+  "gates": {
+    "v1": -0.7,
+    "v2": -0.9
+  },
+  "validation": {
+    "macro_f1": 0.617556716213491,
+    "Analysis": 0.13927227101631118,
+    "Backdoor": 0.13982521847690388,
+    "stress_analysis": 0.08251748251748252,
+    "stress_backdoor": 0.08825526137135098,
+    "score": 0.3500370993654867
+  },
+  "test": {
+    "accuracy": 0.7432954379828013,
+    "macro_f1": 0.5340498561491002,
+    "weighted_f1": 0.7863777344354815
+  }
+}
