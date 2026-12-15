@@ -10,6 +10,20 @@ report.md
 run_config.json
 compare_nsga2_topk_executed.ipynb
 
+# Kết quả do retrain_selected_features.ipynb sinh ra (chạy lại notebook sẽ tạo lại)
+retrain_settings.csv
+retrain_per_class.csv
+retrain_confusion_*.csv
+retrain_confusion_*.png
+retrain_confusion_long.csv
+retrain_test_settings.csv
+retrain_test_confusion_*.csv
+retrain_test_confusion_*.png
+retrain_report.md
+retrain_selected_features_executed.ipynb
+
 # Python cache
 __pycache__/
 *.pyc
+
+Docs/
