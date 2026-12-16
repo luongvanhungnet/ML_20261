@@ -1,0 +1,62 @@
+{
+  "seed": 42,
+  "n_boot": 1000,
+  "train_rows": 175341,
+  "test_rows": 82332,
+  "features": 39,
+  "rf_trees": 300,
+  "main_model": "RF_cma_es",
+  "rf_params": {
+    "RF_phase1": null,
+    "RF_random_search": {
+      "min_samples_leaf": 8,
+      "max_features": 0.353,
+      "max_depth": 42,
+      "max_samples": 0.665,
+      "alpha": 0.409,
+      "criterion": "entropy"
+    },
+    "RF_cma_es": {
+      "min_samples_leaf": 2,
+      "max_features": 0.668,
+      "max_depth": 12,
+      "max_samples": 0.921,
+      "alpha": 0.47,
+      "criterion": "entropy"
+    }
+  },
+  "hgb_params": {
+    "alpha": 0.5,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 50,
+    "l2_regularization": 0.0
+  },
+  "test_class_counts": {
+    "Normal": 37000,
+    "Generic": 18871,
+    "Exploits": 11132,
+    "Fuzzers": 6062,
+    "DoS": 4089,
+    "Reconnaissance": 3496,
+    "Analysis": 677,
+    "Backdoor": 583,
+    "Shellcode": 378,
+    "Worms": 44
+  },
+  "reproduction_vs_phase2": {
+    "RF_phase1": {
+      "phase2_model": "RF_balanced_subsample_no_ttl",
+      "phase2_test_macro_f1": 0.4943124991297499,
+      "this_run_test_macro_f1": 0.49431249912974995,
+      "difference": 5.551115123125783e-17
+    },
+    "HGB_phase2": {
+      "phase2_model": "HGB_tuned_no_ttl",
+      "phase2_test_macro_f1": 0.5018530709304603,
+      "this_run_test_macro_f1": 0.5018530709304603,
+      "difference": 0.0
+    }
+  },
+  "total_runtime_s": 636.6
+}

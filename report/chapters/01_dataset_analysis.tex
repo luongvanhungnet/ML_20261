@@ -1,0 +1,63 @@
+\begin{center}
+{\Large\bfseries Chương 1. Phân tích và tiền xử lý UNSW-NB15}\\[-1pt]
+{\small Dữ liệu đầu vào cho bài toán phân loại đa lớp}
+\end{center}
+\vspace{-0.4em}
+
+\section*{1.1. Nguồn dữ liệu và phân bố nhãn}
+UNSW-NB15 được xây dựng cho nghiên cứu phát hiện xâm nhập mạng, kết hợp lưu lượng bình thường và các hoạt động tấn công \citep{MoustafaSlay2015,UNSWNB15Official}. Báo cáo dùng hai CSV partition có header, không trộn với bốn tệp dữ liệu gốc. Trong bản sao đang phân tích, tên partition bị đảo: \texttt{UNSW\_NB15\_testing-set.csv} có 175.341 dòng (train), còn \texttt{UNSW\_NB15\_training-set.csv} có 82.332 dòng (test); phép gán được xác nhận bằng số dòng chính thức. Mỗi dòng có 45 cột, gồm 42 đầu vào và nhãn \texttt{attack\_cat}; đầu vào có 39 trường số cùng ba trường danh mục \texttt{proto}, \texttt{service}, \texttt{state}. Có 10 lớp và mức mất cân bằng lớn: Worms chỉ có 130 dòng train, so với 56.000 dòng Normal.
+
+\begin{table}[H]\centering\scriptsize
+\caption{Số lượng và tỷ trọng lớp trên hai partition}
+\begin{tabular}{lrrrr}
+\toprule
+Lớp & Train & Train (\%) & Test & Test (\%) \\
+\midrule
+Normal & 56.000 & 31,94 & 37.000 & 44,94 \\
+Generic & 40.000 & 22,81 & 18.871 & 22,92 \\
+Exploits & 33.393 & 19,04 & 11.132 & 13,52 \\
+Fuzzers & 18.184 & 10,37 & 6.062 & 7,36 \\
+DoS & 12.264 & 6,99 & 4.089 & 4,97 \\
+Reconnaissance & 10.491 & 5,98 & 3.496 & 4,25 \\
+Analysis & 2.000 & 1,14 & 677 & 0,82 \\
+Backdoor & 1.746 & 1,00 & 583 & 0,71 \\
+Shellcode & 1.133 & 0,65 & 378 & 0,46 \\
+Worms & 130 & 0,07 & 44 & 0,05 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{1.2. Chất lượng dữ liệu và rủi ro đánh giá}
+Không có giá trị thiếu, vô cực hay dòng rỗng. Train có 133 giá trị \texttt{proto}, 13 \texttt{service}, 9 \texttt{state}; \texttt{ACC}/\texttt{CLO} chỉ xuất hiện trong test (5 dòng). Bản ghi lặp và vector đầu vào mâu thuẫn nhãn khiến chia ngẫu nhiên theo dòng có thể đặt bản sao của cùng vector ở cả train lẫn validation. Một số trường số cũng lệch mạnh: \texttt{sbytes} có trung vị 430 nhưng cực đại 12.965.233; các giá trị lớn được giữ vì chưa có căn cứ xem chúng là lỗi. \texttt{id} đi theo thứ tự khối nhãn, còn \texttt{label} mã hóa Normal/Attack; cả hai đều bị loại để tránh rò rỉ. TTL có dấu hiệu gắn với cấu hình testbed, nên thí nghiệm chính loại \texttt{sttl}, \texttt{dttl}, \texttt{ct\_state\_ttl} và dùng 39 đặc trưng \texttt{no\_ttl}.
+
+\begin{table}[H]\centering\scriptsize
+\caption{Các kiểm tra trùng lặp và giao nhau partition}
+\begin{tabularx}{\linewidth}{Xr}
+\toprule
+Kiểm tra & Số lượng \\
+\midrule
+Vector đặc trưng lặp nhưng khác nhãn (train) & 1.772 vector / 30.528 dòng \\
+Vector đặc trưng lặp nhưng khác nhãn (test) & 575 vector / 8.809 dòng \\
+Dòng test trùng cả đặc trưng và nhãn với train & 4.247 (5,16\%) \\
+Vector test từng thấy ở train; trong đó khác nhãn & 8.541; 4.294 khác nhãn \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]\centering
+\begin{minipage}[t]{0.53\linewidth}\centering
+\includegraphics[width=\linewidth]{class_distribution.pdf}
+\caption{Phân bố lớp (thang log).}
+\label{fig:classes}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}\centering
+\includegraphics[width=\linewidth]{id_label_leakage.pdf}
+\caption{Nhãn theo ID trên mẫu train.}
+\label{fig:id}
+\end{minipage}
+\end{figure}
+
+\section*{1.3. Tiền xử lý dùng trong mô hình}
+Thứ tự xử lý trong pipeline: chuẩn hóa nhãn \texttt{Backdoors} thành \texttt{Backdoor}; tách \texttt{attack\_cat}; bỏ \texttt{id}, \texttt{label} và ba trường TTL; fit \texttt{OrdinalEncoder} cho ba trường danh mục trên phần train của từng fold (danh mục chưa thấy thành $-1$); truyền các trường số nguyên trạng. Không dùng chuẩn hóa số, SMOTE, xóa trùng hay loại ngoại lệ. Cùng một vector đặc trưng được gán cùng nhóm theo hash để không rơi vào hai phía của fold. Tập test không tham gia tìm kiếm/kiểm chứng; chỉ dùng cho đánh giá cuối sau khi đã cố định cấu hình.
+
+\textbf{Kết luận.} Dữ liệu đủ nhãn và không thiếu giá trị, nhưng mất cân bằng, có vector trùng/mâu thuẫn nhãn và chứa cột có thể gây rò rỉ. Vì vậy, báo cáo theo dõi Macro-F1 theo lớp, loại các trường không hợp lệ làm đầu vào và dùng group CV cho tìm kiếm/kiểm chứng; tập test chỉ dùng để đánh giá cuối sau khi đã cố định cấu hình.
