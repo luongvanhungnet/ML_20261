@@ -1,0 +1,15 @@
+﻿statistic,value,note
+train_rows,175341,Từ UNSW_NB15_testing-set.csv; chọn theo số dòng
+test_rows,82332,Từ UNSW_NB15_training-set.csv; chọn theo số dòng
+total_rows,257673,Tổng hai partition
+columns_raw,45,Cột trước khi tách nhãn
+input_features_raw,42,"Sau khi bỏ id, label và attack_cat khỏi đầu vào"
+numeric_input_features,39,Trong 42 đầu vào
+categorical_input_features,3,"proto, service, state"
+target_classes,10,attack_cat sau chuẩn hóa Backdoors -> Backdoor
+train_largest_class,Normal,Lớp đông nhất trong training
+train_largest_class_rows,56000,Số dòng training
+train_smallest_class,Worms,Lớp ít nhất trong training
+train_smallest_class_rows,130,Số dòng training
+imbalance_ratio_train,430.7692307692308,Lớp đông nhất / lớp ít nhất
+seed,42,Dùng cho lấy mẫu trong EDA và pipeline checkpoint 2

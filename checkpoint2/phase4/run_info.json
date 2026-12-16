@@ -1,0 +1,61 @@
+{
+  "seed": 42,
+  "budget": 150,
+  "search_trees": 100,
+  "final_trees": 300,
+  "search_folds": 3,
+  "valid_folds": 5,
+  "search_rows": 60000,
+  "valid_rows": 60000,
+  "features": 39,
+  "cma_sigma0": 0.25,
+  "valid_class_counts": {
+    "Normal": 19162,
+    "Generic": 13687,
+    "Exploits": 11427,
+    "Fuzzers": 6223,
+    "DoS": 4196,
+    "Reconnaissance": 3590,
+    "Analysis": 685,
+    "Backdoor": 598,
+    "Shellcode": 387,
+    "Worms": 45
+  },
+  "phase1_rf_search_protocol_fitness": 0.576599698473849,
+  "random_search_time_s": 713.3,
+  "cma_es_time_s": 1952.3,
+  "cma_es_stop": "budget",
+  "cma_es_popsize": 9,
+  "random_search_best_fitness": 0.6212402091758417,
+  "random_search_best_eval": 147,
+  "random_search_unique_fits": 150,
+  "cma_es_best_fitness": 0.626932776497664,
+  "cma_es_best_eval": 145,
+  "cma_es_unique_fits": 150,
+  "best_params": {
+    "random_search": {
+      "min_samples_leaf": 8,
+      "max_features": 0.353,
+      "max_depth": 42,
+      "max_samples": 0.665,
+      "alpha": 0.409,
+      "criterion": "entropy"
+    },
+    "cma_es": {
+      "min_samples_leaf": 2,
+      "max_features": 0.668,
+      "max_depth": 12,
+      "max_samples": 0.921,
+      "alpha": 0.47,
+      "criterion": "entropy"
+    }
+  },
+  "hgb_phase2_params": {
+    "alpha": 0.5,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 50,
+    "l2_regularization": 0.0
+  },
+  "total_runtime_s": 2798.2
+}

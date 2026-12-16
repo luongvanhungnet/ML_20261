@@ -1,0 +1,2 @@
+﻿sample_rows,pc1_variance_share,pc2_variance_share,pc1_pc2_total_variance_share,note
+9130,0.5121351958562078,0.11408258408940183,0.6262177799456097,EDA visualization on train only; log1p + StandardScaler are not checkpoint-2 model preprocessing

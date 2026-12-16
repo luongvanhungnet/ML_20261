@@ -1,0 +1,135 @@
+\begin{center}
+{\Large\bfseries Chương 2. Random Forest và tối ưu siêu tham số trên UNSW-NB15}\\[-1pt]
+{\small Phân loại đa lớp \texttt{attack\_cat} — 10 lớp}
+\end{center}
+\vspace{-0.4em}
+
+\section*{2.1. Bài toán và cách triển khai}
+Mục tiêu là dự đoán nhãn \texttt{attack\_cat} từ đặc trưng luồng mạng. Dữ liệu lệch lớp mạnh (Worms chỉ chiếm khoảng 0,07\% ở train), nên Macro-F1 được chọn làm tiêu chí chính: F1 của từng lớp có trọng số ngang nhau. Dùng bối cảnh \texttt{no\_ttl}: bỏ \texttt{id}, nhãn phụ \texttt{label} và ba trường \texttt{sttl}, \texttt{dttl}, \texttt{ct\_state\_ttl}; giữ 39 đặc trưng. \texttt{proto}, \texttt{service}, \texttt{state} được mã hóa ordinal bên trong pipeline của từng fold (danh mục mới thành $-1$); các trường số được truyền nguyên trạng, không chuẩn hóa.
+
+Để tránh đánh giá lạc quan do các dòng trùng, mẫu kiểm chứng 60.000 dòng được chia bằng \texttt{StratifiedGroupKFold} 5 fold; nhóm là hash của vector 39 đặc trưng. Vì một vector có thể gắn với nhiều nhãn, các bản ghi cùng vector luôn nằm trong cùng fold. Cấu hình RF cơ sở của Phase 1 dùng 300 cây, \texttt{class\_weight=balanced\_subsample}, seed 42; các tham số cây khác giữ mặc định của scikit-learn. Mỗi fold fit encoder trên phần train rồi dự đoán phần validation.
+
+\section*{2.2. Random Forest: nguyên lý và công thức}
+Random Forest lấy mẫu bootstrap để dựng nhiều cây; tại mỗi nút, mỗi cây chỉ xét một tập con ngẫu nhiên các đặc trưng rồi chọn phép chia giảm độ hỗn tạp lớn nhất \citep{Breiman2001RandomForests}. Với tỷ lệ có trọng số
+$p_{tk}=\frac{\sum_{i\in t}w_i\mathbf{1}(y_i=k)}{\sum_{i\in t}w_i}$ tại nút $t$, hai tiêu chí thường dùng là
+\[
+G(t)=1-\sum_{k=1}^{K}p_{tk}^{2},\qquad
+H(t)=-\sum_{k=1}^{K}p_{tk}\log_2p_{tk}.
+\]
+Nếu phép chia tạo nút trái $L$ và phải $R$, mức giảm impurity là
+\[
+\Delta Q=Q(t)-\frac{W(L)}{W(t)}Q(L)-\frac{W(R)}{W(t)}Q(R),
+\]
+trong đó $Q$ là Gini hoặc entropy, $W(t)=\sum_{i\in t}w_i$ là tổng trọng số mẫu tại nút; nếu không dùng trọng số thì $w_i=1$. Thuật toán chọn phép chia có $\Delta Q$ lớn nhất. Mỗi cây trả xác suất lớp $\hat p_b(c\mid x)$; mô hình lấy trung bình rồi chọn lớp có xác suất lớn nhất:
+\[
+\hat{p}(c\mid x)=\frac{1}{B}\sum_{b=1}^{B}\hat{p}_b(c\mid x),
+\qquad
+\hat{y}(x)=\arg\max_{c\in\{1,\ldots,K\}}\hat{p}(c\mid x).
+\]
+Với mỗi lớp $c$, $P_c=TP_c/(TP_c+FP_c)$, $R_c=TP_c/(TP_c+FN_c)$,
+$F1_c=2P_cR_c/(P_c+R_c)$ và
+\[
+\operatorname{Macro\text{-}F1}=\frac{1}{K}\sum_{c=1}^{K}F1_c.
+\]
+Vì vậy, lớp hiếm có ảnh hưởng ngang Normal trong điểm chính, dù dữ liệu không được cân bằng lại.
+
+\section*{2.3. Tối ưu bằng CMA-ES}
+Không gian tìm kiếm là vector $x\in[0,1]^6$. Sáu tọa độ được giải mã như sau:
+\[
+\begin{aligned}
+\texttt{min\_samples\_leaf}&=\operatorname{round}\!\left(200^{x_1}\right),&
+\texttt{max\_features}&=0.05+0.95x_2,\\
+\texttt{max\_depth}&=\begin{cases}
+\texttt{None},&x_3\geq0.9\\
+\operatorname{round}(5+55x_3/0.9),&x_3<0.9,
+\end{cases}&
+\texttt{max\_samples}&=0.2+0.8x_4,\\
+\alpha&=x_5,&
+\texttt{criterion}&=\begin{cases}\texttt{gini},&x_6<0.5\\
+\texttt{entropy},&x_6\geq0.5.\end{cases}
+\end{aligned}
+\]
+$\texttt{max\_features}$ là tỷ lệ đặc trưng ứng viên tại mỗi nút; $\texttt{max\_samples}$ là tỷ lệ mẫu bootstrap cho mỗi cây. Trọng số lớp cân bằng được tính $w_c=N/(K n_c)$; trong cấu hình tối ưu, trọng số mỗi dòng thuộc lớp $c$ là $w_c^\alpha$ (bỏ trọng số khi $\alpha=0$). Như vậy, $\alpha$ điều chỉnh mức cân bằng thay vì áp dụng một mức cố định.
+
+CMA-ES lấy ứng viên theo phân phối chuẩn đa biến
+\[
+x_i^{(g)}\sim\mathcal{N}\!\left(m_g,\sigma_g^2C_g\right),
+\qquad
+m_{g+1}=\sum_{i=1}^{\mu}\omega_i x_{i:\lambda},\quad
+\sum_{i=1}^{\mu}\omega_i=1,
+\]
+trong đó $x_{i:\lambda}$ là ứng viên xếp hạng thứ $i$ trong quần thể $\lambda$, còn $\omega_i$ là trọng số dương của $\mu$ ứng viên tốt nhất. CMA-ES cập nhật tâm theo trung bình có trọng số này, đồng thời cập nhật $C_g$ và $\sigma_g$ theo hướng tiến hóa qua các thế hệ. Việc học cả phương sai và tương quan giữa các tọa độ giúp hướng lấy mẫu thích nghi theo vùng có điểm cao \citep{Hansen2016CMAES}. Hàm mục tiêu là
+\[
+f(x)=\frac{1}{3}\sum_{j=1}^{3}\operatorname{Macro\text{-}F1}_j(x),
+\]
+tính trên 3 fold group CV của mẫu tìm kiếm 60.000 dòng đã dùng ở Giai đoạn 1--2, với 100 cây mỗi lần fit (3 lần fit cho mỗi cấu hình). CMA-ES khởi tạo $x_0=(0.5,\ldots,0.5)$, $\sigma_0=0.25$, quần thể 9 và ngân sách 150 cấu hình. Đối chứng Random Search lấy ngẫu nhiên đều trên cùng miền, cùng ngân sách; mỗi phương pháp chạy một lần với seed 42. Cấu hình tốt nhất sau đó được đánh giá trên mẫu train mới 60.000 dòng, không giao với mẫu tìm kiếm, bằng 5 fold group CV và 300 cây. Tập test chính thức không tham gia Phase 4; tập này chỉ được mở sau khi đã cố định cấu hình để đánh giá cuối.
+
+\section*{2.4. Kết quả}
+\begin{table}[H]\centering\small
+\caption{Điểm tốt nhất trong giai đoạn tìm kiếm (3 fold, 100 cây)}
+\begin{tabular}{lrrrr}
+\toprule
+Phương pháp & Macro-F1 tốt nhất & Lần đạt tốt nhất & Số đánh giá & Thời gian \\
+\midrule
+RF Phase 1 (tham chiếu) & 0,57660 & -- & -- & -- \\
+RF + Random Search & 0,62124 & 147 & 150 & 11,9 phút \\
+RF + CMA-ES & 0,62693 & 145 & 150 & 32,5 phút \\
+\bottomrule
+\end{tabular}
+\end{table}
+Cấu hình tốt nhất của Random Search là \texttt{leaf=8}, \texttt{max\_features=0.353}, \texttt{depth=42}, \texttt{max\_samples=0.665}, $\alpha=0.409$, entropy. CMA-ES chọn \texttt{leaf=2}, \texttt{max\_features=0.668}, \texttt{depth=12}, \texttt{max\_samples=0.921}, $\alpha=0.470$, entropy. Điểm tìm kiếm dùng để chọn cấu hình; so sánh hiệu năng dưới đây dựa trên mẫu kiểm chứng mới.
+
+\begin{table}[H]\centering\small
+\caption{Kiểm chứng chéo trên cùng 5 fold group (60.000 dòng, 300 cây)}
+\begin{tabularx}{\linewidth}{lXXXXX}
+\toprule
+Mô hình & Macro-F1, TB $\pm$ SD & Accuracy & Balanced Acc. & Gap train--CV & Fit (s/fold) \\
+\midrule
+RF cơ sở & 0,55365 $\pm$ 0,01582 & 0,79850 & 0,55568 & 0,22870 & 2,8 \\
+RF + Random Search & 0,59147 $\pm$ 0,01905 & 0,81155 & 0,59602 & 0,10252 & 4,8 \\
+RF + CMA-ES & \textbf{0,61653 $\pm$ 0,01552} & 0,79810 & 0,63351 & 0,09555 & 11,0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Trên các fold ghép cặp, RF+CMA-ES hơn RF cơ sở trung bình 0,06288 Macro-F1 và hơn RF+Random Search 0,02506; đều cao hơn ở 5/5 fold. Gap train--CV giảm từ 0,22870 xuống 0,09555, cho thấy chênh lệch fit/validation nhỏ hơn. Accuracy của CMA-ES gần bằng RF cơ sở; lợi ích tập trung vào cân bằng hơn giữa lớp, thể hiện qua Balanced Accuracy 0,63351 so với 0,55568. Macro-F1 OOF gộp từ dự đoán validation là 0,55341 và 0,61688; các số này khác nhẹ trung bình Macro-F1 theo fold trong bảng.
+
+\begin{table}[H]\centering\small
+\caption{F1 theo lớp: kiểm chứng OOF và test (các lớp tiêu biểu)}
+\scriptsize
+\begin{tabular}{lrrrrrr}
+\toprule
+Lớp & CV RF & CV CMA & $\Delta$CV & Test RF & Test CMA & $\Delta$test \\
+\midrule
+Worms & 0,0784 & 0,4198 & +0,3413 & 0,4179 & 0,6591 & +0,2412 \\
+Analysis & 0,1414 & 0,3038 & +0,1625 & 0,0026 & 0,0014 & $-0,0012$ \\
+Backdoor & 0,1374 & 0,2057 & +0,0683 & 0,0658 & 0,0698 & +0,0040 \\
+DoS & 0,4301 & 0,4630 & +0,0329 & 0,2381 & 0,3642 & +0,1261 \\
+Fuzzers & 0,7169 & 0,7283 & +0,0113 & 0,3864 & 0,3542 & $-0,0322$ \\
+Shellcode & 0,6182 & 0,6549 & +0,0367 & 0,4422 & 0,3325 & $-0,1096$ \\
+Normal & 0,9208 & 0,8984 & $-0,0224$ & 0,8513 & 0,7358 & $-0,1155$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Đánh giá cuối trên tập test chính thức (82.332 dòng)}
+\scriptsize
+\begin{tabularx}{\linewidth}{lXrrr}
+\toprule
+Mô hình & Macro-F1 [CI 95\%] & Macro-Precision & Accuracy & Balanced Acc. \\
+\midrule
+RF cơ sở & 0,4943 [0,4776; 0,5089] & 0,5174 & 0,7487 & 0,5292 \\
+RF + Random Search & 0,5026 [0,4884; 0,5148] & 0,4971 & 0,7313 & 0,5738 \\
+RF + CMA-ES & \textbf{0,5044 [0,4918; 0,5156]} & 0,5047 & 0,6856 & \textbf{0,5913} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Balanced Accuracy chính là trung bình Recall của 10 lớp trong thiết lập này. So với RF cơ sở, CMA-ES tăng Macro-F1 0,0100 và Balanced Accuracy 0,0620, nhưng Accuracy giảm 0,0631. So với Random Search, chênh Macro-F1 chỉ +0,0018. Bootstrap ghép cặp 1.000 lần cho CMA-ES trừ RF cơ sở CI 95\% [$-0,0041$; $+0,0252$], và CMA-ES trừ Random Search [$-0,0083$; $+0,0128$]; cả hai khoảng đều chứa 0 nên chưa có bằng chứng khác biệt có ý nghĩa thống kê. F1 lớp Worms tăng 0,418$\to$0,659 (+0,241), DoS tăng 0,238$\to$0,364 (+0,126); Normal giảm 0,851$\to$0,736 ($-0,116$), Shellcode giảm 0,442$\to$0,333 ($-0,110$), Fuzzers giảm 0,386$\to$0,354, còn Analysis gần 0. Recall Normal giảm 0,768$\to$0,584; số Normal bị đoán là Fuzzers tăng từ 7.343 lên 12.300. Vì vậy mức tăng Macro-F1 +0,06288 ở CV không lặp lại đầy đủ trên test.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{rf_baseline_vs_cmaes_official_test.pdf}
+\caption{Ma trận nhầm lẫn trên test chính thức sau khi fit mô hình trên toàn bộ train. Hàng là nhãn thật, cột là nhãn dự đoán; màu biểu diễn tỷ lệ theo hàng, số trong ô là số dòng.}
+\label{fig:rf-confusion}
+\end{figure}
+
+\textbf{Kết luận và giới hạn.} Trong CV, CMA-ES hơn RF cơ sở 0,06288 Macro-F1 và hơn Random Search 0,02506 (Worms: +0,3413; Analysis: +0,1625; Backdoor: +0,0683; Shellcode: +0,0367), nhưng Normal giảm 0,0224. Trên test, CMA-ES chỉ hơn baseline 0,0100 và Random Search 0,0018 Macro-F1; CI ghép cặp đều chứa 0. Balanced Accuracy tăng so với baseline nhưng Accuracy giảm do Recall Normal thấp hơn. Phase 4 ban đầu chỉ báo cáo CV để không dùng test trong tìm kiếm; sau khi siêu tham số đã cố định, mô hình được fit trên train đầy đủ và đánh giá test một lần. Tập test cũng từng được dùng ở Giai đoạn 2 để đánh giá baseline/mô hình khác; kết quả ở đây không được dùng để điều chỉnh CMA-ES. Mỗi chiến lược tối ưu chỉ chạy một seed, nên chưa thể kết luận CMA-ES luôn vượt Random Search.

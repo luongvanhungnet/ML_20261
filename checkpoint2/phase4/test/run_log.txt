@@ -1,0 +1,23 @@
+Train 175,341 rows, 39 no_ttl features; main model: RF_cma_es
+  RF_phase1         class_weight=balanced_subsample, sklearn defaults
+  RF_random_search  {'min_samples_leaf': 8, 'max_features': 0.353, 'max_depth': 42, 'max_samples': 0.665, 'alpha': 0.409, 'criterion': 'entropy'}
+  RF_cma_es         {'min_samples_leaf': 2, 'max_features': 0.668, 'max_depth': 12, 'max_samples': 0.921, 'alpha': 0.47, 'criterion': 'entropy'}
+
+[1] Fitting the final models on the full train set
+  fitted RF_phase1         in 78.8s
+  fitted RF_random_search  in 149.9s
+  fitted RF_cma_es         in 300.8s
+  fitted HGB_phase2        in 66.9s
+
+[2] Official test set opened now (once)
+  TEST RF_phase1         macro-F1 0.4943 [0.4776, 0.5089] | acc 0.7487 | validation 0.5536 | Normal->Fuzzers 19.8%
+  TEST RF_random_search  macro-F1 0.5026 [0.4884, 0.5148] | acc 0.7313 | validation 0.5915 | Normal->Fuzzers 24.7%
+  TEST RF_cma_es         macro-F1 0.5044 [0.4918, 0.5156] | acc 0.6856 | validation 0.6165 | Normal->Fuzzers 33.2%
+  TEST HGB_phase2        macro-F1 0.5019 [0.4880, 0.5138] | acc 0.7117 | validation 0.5963 | Normal->Fuzzers 28.2%
+  RF_cma_es - RF_phase1         +0.0100 [-0.0041, +0.0252]
+  RF_cma_es - RF_random_search  +0.0018 [-0.0083, +0.0128]
+  RF_cma_es - HGB_phase2        +0.0025 [-0.0076, +0.0129]
+  reproduction RF_phase1: 0.494312 vs phase 2 0.494312 (diff +0.000000)
+  reproduction HGB_phase2: 0.501853 vs phase 2 0.501853 (diff +0.000000)
+Saved D:\GIT\ML_20261\checkpoint2\phase4\test\SUMMARY_test.md
+Total runtime: 636.6 s

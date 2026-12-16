@@ -1,0 +1,48 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setmonofont{Latin Modern Mono}
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+\setotherlanguage{english}
+\usepackage[a4paper,margin=1.5cm,headheight=12pt,headsep=0.25cm,footskip=0.55cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx,float}
+\usepackage{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+\graphicspath{{figures/dataset/}{figures/models/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.03}
+\setlist{nosep,leftmargin=1.2em}
+\titlespacing*{\section}{0pt}{0.75ex}{0.25ex}
+\titlespacing*{\subsection}{0pt}{0.5ex}{0.15ex}
+\captionsetup{font=footnotesize,labelfont=bf,skip=2pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{UNSW-NB15: dữ liệu và Random Forest}
+\fancyhead[R]{Báo cáo Machine Learning}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\begin{document}
+\input{chapters/01_dataset_analysis}
+\input{chapters/02_rf_optimization}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\AtEndDocument{%
+  \clearpage
+  \ifnum\value{page}>5
+    \PackageError{report}{Combined report exceeds the five-page A4 limit}{Shorten content or reduce figure/table height.}%
+  \fi
+}
+\end{document}

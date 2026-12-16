@@ -1,0 +1,23 @@
+{
+  "seed": 42,
+  "train_file": "UNSW_NB15_testing-set.csv",
+  "test_file": "UNSW_NB15_training-set.csv",
+  "train_rows": 175341,
+  "test_rows": 82332,
+  "raw_columns": 45,
+  "input_features": 42,
+  "numeric_input_features": 39,
+  "categorical_input_features": 3,
+  "figure_files": [
+    "categorical_fingerprints.pdf",
+    "class_distribution.pdf",
+    "id_label_leakage.pdf",
+    "mutual_information_top20.pdf",
+    "numeric_correlation.pdf",
+    "numeric_skew_log_view.pdf",
+    "pca_train_projection.pdf",
+    "scaling_visualization.pdf",
+    "ttl_shortcut.pdf"
+  ],
+  "note": "Figures and statistics regenerated from the repository's actual UNSW-NB15 partition CSVs."
+}
